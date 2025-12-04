@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>🤪 NIRD Challenge DÉJANTÉ 🤪</title>
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --dark: #292f36;
+            --light: #f7fff7;
+            --warning: #ffd166;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h1, h2, h3 {
+            color: var(--dark);
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(to right, #ff00cc, #3333ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(to right, #ff00cc, #3333ff);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(to right, #3333ff, #ff00cc);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .question {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            margin: 20px 0;
+            animation: bounceIn 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+            border: 4px dashed #ff00cc;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            60% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        #progress-bar-container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #ddd;
+            margin: 20px 0;
+            border-radius: 50px;
+            height: 15px;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to right, #ff00cc, #3333ff);
+            border-radius: 50px;
+            transition: width 0.5s ease;
+        }
+
+        #timer {
+            font-size: 1.5rem;
+            margin: 10px 0;
+            font-weight: bold;
+            color: white;
+            background-color: #ff00cc;
+            padding: 8px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        #score-text {
+            font-size: 1.8rem;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #3333ff;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.3);
+        }
+
+        .feedback {
+            font-size: 2.5rem;
+            margin: 15px 0;
+            display: none;
+        }
+
+        .correct {
+            color: #00ff00;
+            animation: bounce 0.5s, glow 1s infinite alternate;
+        }
+
+        .wrong {
+            color: #ff0000;
+            animation: shake 0.5s, glow-red 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #00ff00; }
+            to { text-shadow: 0 0 15px #00ff00; }
+        }
+
+        @keyframes glow-red {
+            from { text-shadow: 0 0 5px #ff0000; }
+            to { text-shadow: 0 0 15px #ff0000; }
+        }
+
+        img.question-img {
+            max-width: 200px;
+            border-radius: 15px;
+            margin: 10px 0;
+            border: 4px solid #ff00cc;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        #end-screen {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            border: 4px dashed #3333ff;
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti -->
+    <div id="confetti" class="confetti"></div>
+
+    <!-- Écran de démarrage -->
+    <div id="start-screen" class="screen">
+        <h1>🤪 NIRD CHALLENGE DÉJANTÉ 🤪</h1>
+        <p>Prêt·e à répondre à des questions <strong>TROP</strong> connes pour sauver ton école ? 😂🎮</p>
+        <button id="start-btn">
+            <span>C'EST PARTI ! 🚀</span>
+            <span class="ripple"></span>
+        </button>
+    </div>
+
+    <!-- Écran de jeu -->
+    <div id="game-screen" class="screen hidden">
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+        <p id="timer">⏳ Temps restant : <span id="time-left">15</span> secondes</p>
+        <div class="feedback" id="feedback"></div>
+
+        <!-- Question 1 -->
+        <div class="question" id="q1">
+            <h2>1. Le prof de maths a un PC qui date de <strong>Mathusalem</strong>... 💻🦴</h2>
+            <img class="question-img" src="https://media.giphy.com/media/3o7TKTDNkQHTQXQmsE/giphy.gif" alt="PC préhistorique">
+            <p>Que fais-tu pour l'aider ?</p>
+            <button onclick="choixBon()">🦖 Je lui installe Linux et un fond d'écran avec des dinosaures.</button>
+            <button onclick="choixMauvais()">💸 Je lui achète un MacBook Pro rose gold (il kiffe).</button>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question hidden" id="q2">
+            <h2>2. Le collège stocke ses données sur un cloud nommé "<strong>SkyNet</strong>"... ☁️🤖</h2>
+            <img class="question-img" src="https://media.giphy.com/media/l0HlNaQ6gWfllcjDO/giphy.gif" alt="Cloud robotique">
+            <p>Que proposes-tu ?</p>
+            <button onclick="choixBon()">🇪🇺 On migre vers un cloud européen nommé "<strong>Jean-Michel</strong>".</button>
+            <button onclick="choixMauvais()">🤖 On garde SkyNet, au moins c'est <em>futuriste</em>.</button>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question hidden" id="q3">
+            <h2>3. Les élèves veulent utiliser TikTok en cours de philo... 📱🤔</h2>
+            <img class="question-img" src="https://media.giphy.com/media/l0HlNaQ6gWfllcjDO/giphy.gif" alt="TikTok en cours">
+            <p>Ta réaction ?</p>
+            <button onclick="choixBon()">📚 On organise un débat : "<strong>Kant vs. Charli D'Amelio</strong>".</button>
+            <button onclick="choixMauvais()">💃 On lance un défi TikTok : "<strong>#PhiloDance</strong>".</button>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question hidden" id="q4">
+            <h2>4. Le Wi-Fi de l'école s'appelle "<strong>Réseau_Pédago_2004</strong>"... 📶😅</h2>
+            <img class="question-img" src="https://media.giphy.com/media/3o7TKTDNkQHTQXQmsE/giphy.gif" alt="Wi-Fi nul">
+            <p>Que fais-tu ?</p>
+            <button onclick="choixBon()">🔧 On le renomme "<strong>WiFi_Des_Boss</strong>" et on améliore la connexion.</button>
+            <button onclick="choixMauvais()">📡 On garde le nom, c'est <em>vintage</em>.</button>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question hidden" id="q5">
+            <h2>5. Un élève a hacké le site de l'école pour mettre une photo de <strong>son chat</strong>... 🐱💻</h2>
+            <img class="question-img" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Chat hacker">
+            <p>Ta réaction ?</p>
+            <button onclick="choixBon()">🐱 On lui propose de créer un <strong>club cyber-sécurité</strong> (et on garde le chat).</button>
+            <button onclick="choixMauvais()">🚨 On appelle la <strong>police du cyber-espace</strong>.</button>
+        </div>
+    </div>
+
+    <!-- Écran de fin -->
+    <div id="end-screen" class="screen hidden">
+        <div>
+            <h1>🎉 FIN DU JEU ! 🎉</h1>
+            <p id="score-text"></p>
+            <button onclick="location.reload()">
+                <span>REJOUER (parce que c'était TROP fun) 😂</span>
+                <span class="ripple"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sons -->
+    <audio id="sound-correct" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3"></audio>
+    <audio id="sound-wrong" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3"></audio>
+    <audio id="sound-applause" src="https://assets.mixkit.co/sfx/preview/mixkit-crowd-clapping-cheering-2.mp3"></audio>
+    <audio id="sound-laugh" src="https://assets.mixkit.co/sfx/preview/mixkit-man-laughing-hard-5194.mp3"></audio>
+
+    <!-- Script intégré -->
+    <script>
+        let score = 0;
+        let timeLeft = 15; // Temps modifié à 15 secondes
+        let timer;
+        let currentQuestion = 1;
+
+        // Effet ripple pour les boutons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                const x = e.clientX - e.target.getBoundingClientRect().left;
+                const y = e.clientY - e.target.getBoundingClientRect().top;
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Fonction pour afficher une question
+        function afficherQuestion(id) {
+            clearInterval(timer);
+            document.querySelectorAll('.question').forEach(q => q.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            startTimer();
+        }
+
+        // Fonction pour gérer les bons choix
+        function choixBon() {
+            clearInterval(timer);
+            document.getElementById('sound-correct').play();
+            const feedback = document.getElementById('feedback');
+            feedback.innerHTML = '✅ BONNE RÉPONSE ! 🎉<br><small>(Tu es un·e génie)</small>';
+            feedback.className = 'feedback correct';
+            feedback.style.display = 'block';
+            score++;
+            setTimeout(() => {
+                feedback.style.display = 'none';
+                questionSuivante();
+            }, 1500);
+        }
+
+        // Fonction pour gérer les mauvais choix
+        function choixMauvais() {
+            clearInterval(timer);
+            document.getElementById('sound-wrong').play();
+            const feedback = document.getElementById('feedback');
+            feedback.innerHTML = '❌ MAUVAISE RÉPONSE ! 💩<br><small>(T’es sûr·e de toi ?)</small>';
+            feedback.className = 'feedback wrong';
+            feedback.style.display = 'block';
+            setTimeout(() => {
+                feedback.style.display = 'none';
+                questionSuivante();
+            }, 1500);
+        }
+
+        // Passer à la question suivante
+        function questionSuivante() {
+            const currentQuestionElement = document.querySelector('.question:not(.hidden)');
+            if (currentQuestionElement.id === 'q1') {
+                afficherQuestion('q2');
+                currentQuestion = 2;
+            } else if (currentQuestionElement.id === 'q2') {
+                afficherQuestion('q3');
+                currentQuestion = 3;
+            } else if (currentQuestionElement.id === 'q3') {
+                afficherQuestion('q4');
+                currentQuestion = 4;
+            } else if (currentQuestionElement.id === 'q4') {
+                afficherQuestion('q5');
+                currentQuestion = 5;
+            } else if (currentQuestionElement.id === 'q5') {
+                finDuJeu();
+            }
+            updateProgressBar();
+        }
+
+        // Mettre à jour la barre de progression
+        function updateProgressBar() {
+            const progress = ((currentQuestion - 1) / 5) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+
+        // Compte à rebours (15 secondes)
+        function startTimer() {
+            timeLeft = 15;
+            document.getElementById('time-left').textContent = timeLeft;
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('time-left').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    document.getElementById('sound-laugh').play();
+                    const feedback = document.getElementById('feedback');
+                    feedback.innerHTML = '⏳ TROP LENT·E ! 🐢<br><small>(Le chat a mangé ton temps)</small>';
+                    feedback.className = 'feedback wrong';
+                    feedback.style.display = 'block';
+                    setTimeout(() => {
+                        feedback.style.display = 'none';
+                        questionSuivante();
+                    }, 1500);
+                }
+            }, 1000);
+        }
+
+        // Fin du jeu
+        function finDuJeu() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+            let message = "";
+            if (score === 5) {
+                message = "🌟🌟🌟 T'ES UN·E DIEU·ESSE DU NUMÉRIQUE ! 🌟🌟🌟<br>(Le chat t’adore.)";
+                document.getElementById('sound-applause').play();
+                launchConfetti();
+            } else if (score >= 3) {
+                message = "👍 PAS MAL !<br>(Mais le chat te juge un peu.)";
+            } else {
+                message = "😬 BOF...<br>(Le chat a pleuré.)";
+            }
+            document.getElementById('score-text').innerHTML = `Ton score : ${score}/5.<br>${message}`;
+        }
+
+        // Lancer les confettis
+        function launchConfetti() {
+            const confetti = document.getElementById('confetti');
+            confetti.style.display = 'block';
+            for (let i = 0; i < 200; i++) {
+                const piece = document.createElement('div');
+                piece.style.position = 'absolute';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.top = Math.random() * -20 + 'vh';
+                piece.style.width = '10px';
+                piece.style.height = '10px';
+                piece.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                piece.style.borderRadius = '50%';
+                piece.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                confetti.appendChild(piece);
+            }
+        }
+
+        // Animation des confettis
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Démarrer le jeu
+        document.getElementById('start-btn').addEventListener('click', () => {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            afficherQuestion('q1');
+        });
+    </script>
+</body>
+</html>
